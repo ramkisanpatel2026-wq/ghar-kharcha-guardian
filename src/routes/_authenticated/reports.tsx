@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/reports")({
         content:
           "Download a clean PDF of the month's income, category totals and expense details for your household records.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Reports,

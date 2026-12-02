@@ -10,7 +10,22 @@ import { fmtINR } from "@/lib/format";
 import { format, parseISO } from "date-fns";
 
 export const Route = createFileRoute("/_authenticated/udhari")({
-  head: () => ({ meta: [{ title: "Udhari — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Lending & Borrowing — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Track money you have lent or borrowed, due dates, and outstanding balances in Ghar Kharcha.",
+      },
+      { property: "og:title", content: "Lending & Borrowing — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Review personal udhari, amounts due, and repayments in one private finance tracker.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Udhari,
 });
 

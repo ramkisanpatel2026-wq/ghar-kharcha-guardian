@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { NoObjectGeneratedError, Output, streamText, type ModelMessage } from "ai";
 import { z } from "zod";
 import { createLovableReceiptModel } from "./ai-gateway-responses.server";
+import { hasReceiptSignature, MAX_RECEIPT_BYTES } from "./receipt-validation";
 
 const InputSchema = z.discriminatedUnion("source", [
   z.object({
@@ -27,27 +28,12 @@ const ExpenseSuggestionSchema = z.object({
   confidence: z.enum(["high", "medium", "low"]),
 }).strict();
 
-const MAX_RECEIPT_BYTES = 8 * 1024 * 1024;
-
 function bytesToBase64(bytes: Uint8Array) {
   let binary = "";
   for (let offset = 0; offset < bytes.length; offset += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
   }
   return btoa(binary);
-}
-
-function matchesFileSignature(bytes: Uint8Array, mimeType: string) {
-  if (mimeType === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (mimeType === "image/png") {
-    return bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-  }
-  if (mimeType === "image/webp") {
-    return String.fromCharCode(...bytes.subarray(0, 4)) === "RIFF" &&
-      String.fromCharCode(...bytes.subarray(8, 12)) === "WEBP";
-  }
-  if (mimeType === "application/pdf") return String.fromCharCode(...bytes.subarray(0, 4)) === "%PDF";
-  return false;
 }
 
 function normalizedDate(value: string | null) {
@@ -132,7 +118,7 @@ export const analyzeExpenseInput = createServerFn({ method: "POST" })
       if (fileBytes.byteLength > MAX_RECEIPT_BYTES) {
         throw new Error("The receipt is too large to scan. Upload a file under 8 MB.");
       }
-      if (!matchesFileSignature(fileBytes, data.mimeType)) {
+      if (!hasReceiptSignature(fileBytes, data.mimeType)) {
         throw new Error("This file does not match a supported receipt format.");
       }
       const fileBase64 = bytesToBase64(fileBytes);

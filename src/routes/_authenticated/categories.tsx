@@ -9,7 +9,22 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtINR, monthRange } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/categories")({
-  head: () => ({ meta: [{ title: "Categories — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Expense Categories — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Organize household spending and set monthly limits for each expense category in Ghar Kharcha.",
+      },
+      { property: "og:title", content: "Expense Categories — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Group everyday expenses by category and review monthly spending limits.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Categories,
 });
 

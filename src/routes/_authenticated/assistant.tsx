@@ -9,7 +9,22 @@ import { toast } from "sonner";
 import { askAssistant } from "@/lib/assistant.functions";
 
 export const Route = createFileRoute("/_authenticated/assistant")({
-  head: () => ({ meta: [{ title: "AI Assistant — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Finance Assistant — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Ask Ghar Kharcha’s Hindi and English finance assistant about your tracked expenses, income, savings, and udhari.",
+      },
+      { property: "og:title", content: "Finance Assistant — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Get practical answers based on your own household finance records.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Assistant,
 });
 

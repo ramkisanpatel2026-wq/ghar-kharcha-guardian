@@ -5,7 +5,22 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtINR } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin Overview — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Review account and system activity through Ghar Kharcha’s authorized admin overview.",
+      },
+      { property: "og:title", content: "Admin Overview — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Authorized account and service overview for Ghar Kharcha administrators.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   beforeLoad: async () => {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) throw redirect({ to: "/auth" });

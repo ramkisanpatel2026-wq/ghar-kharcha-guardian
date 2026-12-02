@@ -20,6 +20,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:url", content: "https://ghar-kharcha-guardian.lovable.app/" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://ghar-kharcha-guardian.lovable.app/" }],
     scripts: [

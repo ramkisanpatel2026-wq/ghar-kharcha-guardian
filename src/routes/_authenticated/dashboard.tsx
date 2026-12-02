@@ -41,6 +41,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
         content:
           "Your month-by-month family budget summary: salary, spending, savings and the balance left to spend.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,

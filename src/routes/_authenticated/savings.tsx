@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_authenticated/savings")({
         content:
           "Log monthly savings by type and keep your family's balance calculation accurate month after month.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SavingsPage,

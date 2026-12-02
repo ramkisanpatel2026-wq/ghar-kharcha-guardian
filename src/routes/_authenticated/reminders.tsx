@@ -9,7 +9,22 @@ import { supabase } from "@/integrations/supabase/client";
 import { format, parseISO, isAfter } from "date-fns";
 
 export const Route = createFileRoute("/_authenticated/reminders")({
-  head: () => ({ meta: [{ title: "Reminders — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Bill Reminders — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Schedule household bill, EMI, udhari, and custom payment reminders in Ghar Kharcha.",
+      },
+      { property: "og:title", content: "Bill Reminders — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Keep household bills, repayments, and other important dates on your Ghar Kharcha calendar.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Reminders,
 });
 

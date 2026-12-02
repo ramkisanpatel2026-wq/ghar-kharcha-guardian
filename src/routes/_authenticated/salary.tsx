@@ -17,7 +17,22 @@ import {
 import { format, parseISO } from "date-fns";
 
 export const Route = createFileRoute("/_authenticated/salary")({
-  head: () => ({ meta: [{ title: "Salary — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Salary & Income — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Record monthly salary and other income sources, then review income history in Ghar Kharcha.",
+      },
+      { property: "og:title", content: "Salary & Income — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Keep a month-by-month record of salary and household income.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Salary,
 });
 

@@ -14,16 +14,25 @@ import { blobToBase64 } from "@/lib/wav-encoder";
 import { transcribeAndParseExpense } from "@/lib/voice-expense.functions";
 import { analyzeExpenseInput } from "@/lib/expense-analysis.functions";
 import { Button } from "@/components/ui/button";
-
-const RECEIPT_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"] as const;
-type ReceiptMimeType = (typeof RECEIPT_MIME_TYPES)[number];
-
-function isReceiptMimeType(value: string): value is ReceiptMimeType {
-  return RECEIPT_MIME_TYPES.some((mimeType) => mimeType === value);
-}
+import { isReceiptMimeType, isReceiptSizeValid, MAX_RECEIPT_BYTES } from "@/lib/receipt-validation";
 
 export const Route = createFileRoute("/_authenticated/expenses")({
-  head: () => ({ meta: [{ title: "Expenses — Ghar Kharcha" }] }),
+  head: () => ({
+    meta: [
+      { title: "Expenses — Ghar Kharcha" },
+      {
+        name: "description",
+        content: "Add, search and review household expenses with Hindi or English entry and private receipt scanning.",
+      },
+      { property: "og:title", content: "Expenses — Ghar Kharcha" },
+      {
+        property: "og:description",
+        content: "Record everyday household spending and securely attach receipts in Ghar Kharcha.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Expenses,
 });
 
@@ -253,8 +262,8 @@ function ExpenseForm({
       toast.error(t("expenses.unsupportedReceipt"));
       return;
     }
-    if (file.size > 8 * 1024 * 1024) {
-      toast.error(t("expenses.receiptTooLarge"));
+    if (!isReceiptSizeValid(file.size)) {
+      toast.error(file.size > MAX_RECEIPT_BYTES ? t("expenses.receiptTooLarge") : t("expenses.invalidReceipt"));
       return;
     }
 
